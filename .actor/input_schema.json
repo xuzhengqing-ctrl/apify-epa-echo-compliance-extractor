@@ -1,0 +1,127 @@
+{
+  "title": "US EPA ECHO Environmental Compliance and Violations Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "state": {
+      "title": "US State Code (Optional, 2-Letter)",
+      "type": "string",
+      "description": "Two-letter US state abbreviation (e.g., TX, CA, OH, NJ, PA, LA, IL). Leave blank only when facilityName, zipCode, naicsCode, or registryIds is provided.",
+      "editor": "textfield",
+      "default": "TX"
+    },
+    "city": {
+      "title": "City Filter (Optional)",
+      "type": "string",
+      "description": "Optional US city name filter (e.g., Houston, Newark, Chicago, Baton Rouge).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "zipCode": {
+      "title": "5-Digit ZIP Code (Optional)",
+      "type": "string",
+      "description": "Optional 5-digit US ZIP code filter.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "facilityName": {
+      "title": "Facility or Company Name Keyword (Optional)",
+      "type": "string",
+      "description": "Optional partial facility or company name (e.g., Chemical, Refinery, Energy, Steel, Manufacturing, Waste).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "naicsCode": {
+      "title": "NAICS Industry Code Prefix (Optional)",
+      "type": "string",
+      "description": "Optional 2- to 6-digit NAICS industry code prefix (e.g., 324 Petroleum, 325 Chemical, 331 Primary Metals, 2211 Power Generation).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "mediaProgram": {
+      "title": "EPA Media Program Filter",
+      "type": "string",
+      "description": "Filter facilities regulated under a specific federal environmental statute or reporting program.",
+      "editor": "select",
+      "default": "all",
+      "enum": ["all", "CAA", "CWA", "RCRA", "SDWA", "TRI", "GHG"],
+      "enumTitles": [
+        "All EPA Media Programs",
+        "Clean Air Act (CAA)",
+        "Clean Water Act / NPDES (CWA)",
+        "Hazardous Waste (RCRA)",
+        "Safe Drinking Water Act (SDWA)",
+        "Toxics Release Inventory (TRI)",
+        "Greenhouse Gas Reporting (GHG)"
+      ]
+    },
+    "violationFilter": {
+      "title": "Compliance & Enforcement Filter",
+      "type": "string",
+      "description": "Focus on facilities with formal enforcement actions, significant violations (SNC/HPV), recent noncompliance quarters, or all regulated facilities.",
+      "editor": "select",
+      "default": "formal_actions",
+      "enum": ["formal_actions", "significant_violators", "recent_noncompliance", "all"],
+      "enumTitles": [
+        "Formal Enforcement Actions (5-Yr) - Recommended",
+        "Significant / High-Priority Violators (SNC/HPV)",
+        "Facilities With Noncompliance Quarters (>1 Qtr)",
+        "All Regulated Facilities"
+      ]
+    },
+    "activeOnly": {
+      "title": "Active Facilities Only",
+      "type": "boolean",
+      "description": "Return only currently active EPA-regulated facilities.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "minPenaltiesUsd": {
+      "title": "Minimum Total Penalties (USD)",
+      "type": "number",
+      "description": "Filter out facilities with 5-year total EPA enforcement penalties below this USD threshold (0 for no limit).",
+      "editor": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "registryIds": {
+      "title": "Direct EPA FRS Registry IDs (Optional)",
+      "type": "array",
+      "description": "Optional list of exact 12-digit EPA Facility Registry Service (FRS) IDs (e.g., 110000350174) for batch environmental due diligence, bypassing state and keyword filters.",
+      "editor": "stringList",
+      "default": []
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Ranking applied to extracted facilities.",
+      "editor": "select",
+      "default": "penalties_desc",
+      "enum": [
+        "penalties_desc",
+        "risk_score_desc",
+        "noncompliance_desc",
+        "formal_actions_desc",
+        "inspections_desc",
+        "name_asc"
+      ],
+      "enumTitles": [
+        "Highest Total Penalties USD First",
+        "Highest Compliance Risk Score First",
+        "Most Noncompliance Quarters First",
+        "Most Formal Enforcement Actions First",
+        "Most Inspections First",
+        "Facility Name (A to Z)"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Facilities to Extract",
+      "type": "integer",
+      "description": "Maximum number of EPA ECHO facility compliance records to export.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "title": "EPA ECHO Facility Compliance Records",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "registryId",
+          "facilityName",
+          "city",
+          "state",
+          "mediaProgramsSummary",
+          "isSignificantViolator",
+          "quartersWithNoncompliance",
+          "formalActionCount5Yr",
+          "totalPenaltiesUsd",
+          "inspectionCount5Yr",
+          "complianceRiskScore",
+          "dfrUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

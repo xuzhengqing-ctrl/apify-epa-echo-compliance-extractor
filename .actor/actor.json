@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-epa-echo-compliance-extractor",
+  "title": "US EPA ECHO Environmental Compliance and Violations Extractor",
+  "description": "Extract US EPA ECHO regulated facility profiles, air/water/hazardous waste permits, 12-quarter noncompliance counts, significant violator flags, formal enforcement actions, total penalties, and compliance risk scores without proxies or API keys.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
